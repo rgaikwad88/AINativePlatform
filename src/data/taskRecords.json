@@ -1,0 +1,1680 @@
+[
+  {
+    "id": "INC0047801",
+    "type": "incident",
+    "title": "Global VPN instability",
+    "description": "Users across APAC lose tunnels every 8 minutes. Telemetry ties drops to MPLS node sgp-core-2 and vendor maintenance.",
+    "priority": "P1",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 4200,
+      "services": ["VPN", "Network Edge"]
+    },
+    "sla": {
+      "percent_remaining": 8,
+      "breached": true,
+      "due_at": "2024-06-02T10:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T04:12:00Z",
+      "elapsed_minutes": 1940,
+      "last_updated": "2024-06-02T09:45:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Network Operations"
+    },
+    "ai": {
+      "confidence": 0.91,
+      "detected": true,
+      "explanation": "Autonomous correlator spotted packet loss spikes aligned to maintenance window."
+    },
+    "cluster_id": "core-net-17",
+    "next_actions": [
+      "Run vendor bridge call",
+      "Stage rollback path"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T04:20:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Telemetry bot raised incident for MPLS packet loss."
+      },
+      {
+        "ts": "2024-06-01T04:32:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Recommend failing over Singapore traffic to backup tunnel."
+      },
+      {
+        "ts": "2024-06-02T09:15:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Coordinated change window with carrier engineering."
+      }
+    ]
+  },
+  {
+    "id": "INC0047802",
+    "type": "incident",
+    "title": "HR onboarding portal outage",
+    "description": "New hire logins fail due to missing department attribute mapping introduced with SSO update.",
+    "priority": "P2",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 55,
+      "services": ["HR Portal"]
+    },
+    "sla": {
+      "percent_remaining": 34,
+      "breached": false,
+      "due_at": "2024-06-03T16:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T10:12:00Z",
+      "elapsed_minutes": 310,
+      "last_updated": "2024-06-02T15:10:00Z"
+    },
+    "assignment": {
+      "assignee": "Amelia",
+      "group": "HR Support"
+    },
+    "ai": {
+      "confidence": 0.63,
+      "detected": true,
+      "explanation": "AI diffed schema and highlighted new department code attribute."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Confirm mapping fix in sandbox",
+      "Secure HR approval"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T10:14:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Workflow bot attached failed SAML trace."
+      },
+      {
+        "ts": "2024-06-02T10:31:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested remapping department_code attribute to HRDomain."
+      },
+      {
+        "ts": "2024-06-02T11:05:00Z",
+        "actor": "Amelia",
+        "type": "comment",
+        "message": "Waiting on HR business owner confirmation."
+      }
+    ]
+  },
+  {
+    "id": "INC0047803",
+    "type": "incident",
+    "title": "Email queue backlog",
+    "description": "Exchange transport queues spiked to 35k messages after safety updates applied overnight.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 680,
+      "services": ["Email", "Security"]
+    },
+    "sla": {
+      "percent_remaining": 18,
+      "breached": false,
+      "due_at": "2024-06-02T22:15:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T08:02:00Z",
+      "elapsed_minutes": 440,
+      "last_updated": "2024-06-02T15:55:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Messaging Team"
+    },
+    "ai": {
+      "confidence": 0.81,
+      "detected": true,
+      "explanation": "Queue anomaly detection flagged backlog vs baseline."
+    },
+    "cluster_id": "mail-backlog-08",
+    "next_actions": [
+      "Validate malware filters",
+      "Rebalance connectors"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T08:05:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Mail monitor opened incident for backlog trend."
+      },
+      {
+        "ts": "2024-06-02T09:10:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Recommend safe connector re-balance."
+      },
+      {
+        "ts": "2024-06-02T10:05:00Z",
+        "actor": "Rohan",
+        "type": "status_change",
+        "message": "Coordinated with security to pause new rules."
+      }
+    ]
+  },
+  {
+    "id": "INC0047804",
+    "type": "incident",
+    "title": "Executive password reset automation failure",
+    "description": "Password reset playbook halts when privileged attribute is detected, blocking exec accounts.",
+    "priority": "P1",
+    "status": "new",
+    "impact": {
+      "affected_users": 14,
+      "services": ["Identity", "PAM"]
+    },
+    "sla": {
+      "percent_remaining": 46,
+      "breached": false,
+      "due_at": "2024-06-02T18:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T06:52:00Z",
+      "elapsed_minutes": 405,
+      "last_updated": "2024-06-02T07:30:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Automation Guild"
+    },
+    "ai": {
+      "confidence": 0.74,
+      "detected": true,
+      "explanation": "AI traced playbook branch blocked by privileged flag."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Verify PAM integration token",
+      "Re-run workflow"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T07:00:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Automation engine logged privileged attribute stop."
+      },
+      {
+        "ts": "2024-06-02T07:05:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Fallback playbook recommended for exec population."
+      },
+      {
+        "ts": "2024-06-02T07:45:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Requested PAM token refresh from security."
+      }
+    ]
+  },
+  {
+    "id": "INC0047805",
+    "type": "incident",
+    "title": "Service portal redesign feedback",
+    "description": "Digital experience stakeholders logged 12 usability issues post launch, requesting prioritization.",
+    "priority": "P4",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 120,
+      "services": ["Portal UX"]
+    },
+    "sla": {
+      "percent_remaining": 72,
+      "breached": false,
+      "due_at": "2024-06-06T18:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T14:12:00Z",
+      "elapsed_minutes": 2100,
+      "last_updated": "2024-06-02T16:10:00Z"
+    },
+    "assignment": {
+      "assignee": "Priya",
+      "group": "Digital Experience"
+    },
+    "ai": {
+      "confidence": 0.44,
+      "detected": false,
+      "explanation": "Manual feedback triage required."
+    },
+    "cluster_id": "ux-feedback-02",
+    "next_actions": [
+      "Categorize issues by impact",
+      "Align sprint scope"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T14:20:00Z",
+        "actor": "Priya",
+        "type": "comment",
+        "message": "Logged initial UX findings."
+      },
+      {
+        "ts": "2024-06-01T14:40:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Feedback bot attached aggregated notes."
+      },
+      {
+        "ts": "2024-06-01T15:05:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Grouped issues by severity."
+      }
+    ]
+  },
+  {
+    "id": "INC0047806",
+    "type": "incident",
+    "title": "Finance RPA halted",
+    "description": "Finance robot execution paused at approval gate waiting for controller review.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 18,
+      "services": ["Finance Ops", "RPA"]
+    },
+    "sla": {
+      "percent_remaining": 41,
+      "breached": false,
+      "due_at": "2024-06-03T04:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T09:42:00Z",
+      "elapsed_minutes": 2380,
+      "last_updated": "2024-06-02T07:22:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Finance Ops"
+    },
+    "ai": {
+      "confidence": 0.67,
+      "detected": true,
+      "explanation": "AI suggested fast-track policy for low risk entries."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Review audit trail",
+      "Re-queue workflow"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T06:10:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Bot runner paused awaiting approval."
+      },
+      {
+        "ts": "2024-06-02T06:12:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested auto-approving low risk entries."
+      },
+      {
+        "ts": "2024-06-02T06:40:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Validated controls with controller."
+      }
+    ]
+  },
+  {
+    "id": "INC0047807",
+    "type": "incident",
+    "title": "Client VPN provisioning",
+    "description": "External partner awaiting VPN account pending NDA attachment validation.",
+    "priority": "P3",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 1,
+      "services": ["VPN"]
+    },
+    "sla": {
+      "percent_remaining": 55,
+      "breached": false,
+      "due_at": "2024-06-03T08:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T11:02:00Z",
+      "elapsed_minutes": 2220,
+      "last_updated": "2024-06-01T12:55:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Service Desk"
+    },
+    "ai": {
+      "confidence": 0.52,
+      "detected": false,
+      "explanation": "Manual verification required."
+    },
+    "cluster_id": "access-req-04",
+    "next_actions": [
+      "Validate NDA",
+      "Finalize provisioning"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T11:40:00Z",
+        "actor": "Service Desk",
+        "type": "comment",
+        "message": "Verified documents from partner contact."
+      },
+      {
+        "ts": "2024-06-01T11:45:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Drafted NDA reminder email."
+      },
+      {
+        "ts": "2024-06-01T12:30:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Awaiting legal sign-off."
+      }
+    ]
+  },
+  {
+    "id": "INC0047808",
+    "type": "incident",
+    "title": "Laptop refresh scheduling",
+    "description": "48 laptops queued for refresh for design org awaiting shipment coordination.",
+    "priority": "P4",
+    "status": "new",
+    "impact": {
+      "affected_users": 48,
+      "services": ["Hardware", "Field Services"]
+    },
+    "sla": {
+      "percent_remaining": 61,
+      "breached": false,
+      "due_at": "2024-06-05T07:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T07:12:00Z",
+      "elapsed_minutes": 2460,
+      "last_updated": "2024-06-01T07:12:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Field Services"
+    },
+    "ai": {
+      "confidence": 0.58,
+      "detected": true,
+      "explanation": "AI recommended grouping shipments by timezone windows."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Align shipping windows",
+      "Post update to stakeholders"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T07:20:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Lifecycle bot queued assets for refresh."
+      },
+      {
+        "ts": "2024-06-01T07:50:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Recommended grouping by timezone."
+      },
+      {
+        "ts": "2024-06-01T08:30:00Z",
+        "actor": "Field PM",
+        "type": "comment",
+        "message": "Coordinated packaging schedule."
+      }
+    ]
+  },
+  {
+    "id": "INC0047809",
+    "type": "incident",
+    "title": "Database latency alerts",
+    "description": "Commerce portal writes exceed 2s due to locking on order table following release.",
+    "priority": "P1",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 850,
+      "services": ["Platform DB"]
+    },
+    "sla": {
+      "percent_remaining": 5,
+      "breached": true,
+      "due_at": "2024-06-02T05:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T02:22:00Z",
+      "elapsed_minutes": 600,
+      "last_updated": "2024-06-02T10:15:00Z"
+    },
+    "assignment": {
+      "assignee": "On-call",
+      "group": "Platform DB"
+    },
+    "ai": {
+      "confidence": 0.9,
+      "detected": true,
+      "explanation": "AI proposed index rebuild and query rewrite."
+    },
+    "cluster_id": "db-latency-03",
+    "next_actions": [
+      "Validate indexes",
+      "Plan fix window"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T02:45:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "APM monitor filed alert for latency breach."
+      },
+      {
+        "ts": "2024-06-02T03:00:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested index rebuild on order table."
+      },
+      {
+        "ts": "2024-06-02T03:25:00Z",
+        "actor": "On-call",
+        "type": "comment",
+        "message": "Coordinated change window."
+      }
+    ]
+  },
+  {
+    "id": "INC0047810",
+    "type": "incident",
+    "title": "Salesforce integration failures",
+    "description": "Nightly sync broke after API key rotation; authentication now failing against secret store entry.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 320,
+      "services": ["Salesforce", "Integration"]
+    },
+    "sla": {
+      "percent_remaining": 27,
+      "breached": false,
+      "due_at": "2024-06-03T02:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T23:12:00Z",
+      "elapsed_minutes": 690,
+      "last_updated": "2024-06-02T02:22:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Integration Team"
+    },
+    "ai": {
+      "confidence": 0.78,
+      "detected": true,
+      "explanation": "AI outlined credential rotation checklist."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Update secret store",
+      "Notify stakeholders"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T23:40:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Integration monitor logged failed sync."
+      },
+      {
+        "ts": "2024-06-01T23:50:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Outlined credential rotation checklist."
+      },
+      {
+        "ts": "2024-06-02T00:30:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Updated secret store entry."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042101",
+    "type": "change",
+    "title": "Patch window for SSO gateways",
+    "description": "Planned firmware update for east coast SSO appliances requires validation of HA pairs.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 1200,
+      "services": ["SSO", "Network Edge"]
+    },
+    "sla": {
+      "percent_remaining": 88,
+      "breached": false,
+      "due_at": "2024-06-07T04:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T12:12:00Z",
+      "elapsed_minutes": 260,
+      "last_updated": "2024-06-02T12:12:00Z"
+    },
+    "assignment": {
+      "assignee": "Leah",
+      "group": "Network Operations"
+    },
+    "ai": {
+      "confidence": 0.32,
+      "detected": false,
+      "explanation": "Manual review required for compliance gates."
+    },
+    "cluster_id": "chg-identity-12",
+    "next_actions": [
+      "Attach vendor approval",
+      "Schedule maintenance window"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T12:13:00Z",
+        "actor": "Leah",
+        "type": "created",
+        "message": "Opened change record for firmware upgrade."
+      },
+      {
+        "ts": "2024-06-02T12:30:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Change calendar reserved tentative slot."
+      },
+      {
+        "ts": "2024-06-02T13:10:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Ensure post-change synthetic tests on HA pair."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042102",
+    "type": "change",
+    "title": "Database schema update for order table",
+    "description": "Commerce team adding nullable columns for fulfillment tracking requiring replication lag review.",
+    "priority": "P2",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 520,
+      "services": ["Platform DB", "Commerce"]
+    },
+    "sla": {
+      "percent_remaining": 65,
+      "breached": false,
+      "due_at": "2024-06-05T22:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T18:12:00Z",
+      "elapsed_minutes": 2100,
+      "last_updated": "2024-06-02T14:00:00Z"
+    },
+    "assignment": {
+      "assignee": "On-call",
+      "group": "Platform DB"
+    },
+    "ai": {
+      "confidence": 0.47,
+      "detected": false,
+      "explanation": "Change needs human DBA evaluation."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Review replication plan",
+      "Collect approvals"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T18:20:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Change scheduler flagged dependency with analytics job."
+      },
+      {
+        "ts": "2024-06-02T08:00:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Simulate schema change on replica."
+      },
+      {
+        "ts": "2024-06-02T14:00:00Z",
+        "actor": "On-call",
+        "type": "comment",
+        "message": "Waiting on commerce approval."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042103",
+    "type": "change",
+    "title": "Firewall policy cleanup",
+    "description": "Security change removes stale firewall rules; requires staged validation.",
+    "priority": "P3",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 90,
+      "services": ["Security", "Network"]
+    },
+    "sla": {
+      "percent_remaining": 53,
+      "breached": false,
+      "due_at": "2024-06-04T13:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T09:30:00Z",
+      "elapsed_minutes": 2500,
+      "last_updated": "2024-06-02T11:10:00Z"
+    },
+    "assignment": {
+      "assignee": "Marco",
+      "group": "Security Ops"
+    },
+    "ai": {
+      "confidence": 0.29,
+      "detected": false,
+      "explanation": "Human validation needed for exception list."
+    },
+    "cluster_id": "net-fw-09",
+    "next_actions": [
+      "Complete staged rollout",
+      "Gather sign-off"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T09:32:00Z",
+        "actor": "Marco",
+        "type": "comment",
+        "message": "Attached diff for firewall cleanup."
+      },
+      {
+        "ts": "2024-06-01T10:05:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Compliance bot marked change as regulated."
+      },
+      {
+        "ts": "2024-06-02T11:10:00Z",
+        "actor": "Marco",
+        "type": "status_change",
+        "message": "Rolled out to stage cluster."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042104",
+    "type": "change",
+    "title": "ERP patch approval",
+    "description": "Quarterly ERP patch requires finance sign-off and downtime scheduling.",
+    "priority": "P4",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 300,
+      "services": ["ERP"]
+    },
+    "sla": {
+      "percent_remaining": 78,
+      "breached": false,
+      "due_at": "2024-06-08T03:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-05-31T23:50:00Z",
+      "elapsed_minutes": 4320,
+      "last_updated": "2024-06-01T10:10:00Z"
+    },
+    "assignment": {
+      "assignee": "Nina",
+      "group": "Enterprise Apps"
+    },
+    "ai": {
+      "confidence": 0.18,
+      "detected": false,
+      "explanation": "Manual compliance gating."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Collect downtime approvals",
+      "Plan QA smoke test"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-05-31T23:52:00Z",
+        "actor": "Nina",
+        "type": "created",
+        "message": "Raised ERP patch plan."
+      },
+      {
+        "ts": "2024-06-01T09:30:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Risk engine set change to medium risk."
+      },
+      {
+        "ts": "2024-06-01T10:10:00Z",
+        "actor": "finance-owner",
+        "type": "comment",
+        "message": "Review scheduled for Tuesday."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042105",
+    "type": "change",
+    "title": "Cloud cost optimizer rollout",
+    "description": "Enable reserved instance recommendations on production subscription after pilot results.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 40,
+      "services": ["Cloud Platform"]
+    },
+    "sla": {
+      "percent_remaining": 49,
+      "breached": false,
+      "due_at": "2024-06-04T06:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T04:40:00Z",
+      "elapsed_minutes": 2700,
+      "last_updated": "2024-06-02T10:00:00Z"
+    },
+    "assignment": {
+      "assignee": "Dev",
+      "group": "Cloud Center"
+    },
+    "ai": {
+      "confidence": 0.4,
+      "detected": false,
+      "explanation": "Change automation not enabled for environment."
+    },
+    "cluster_id": "finops-01",
+    "next_actions": [
+      "Confirm policy guardrails",
+      "Notify SaaS teams"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T04:45:00Z",
+        "actor": "Dev",
+        "type": "comment",
+        "message": "Documented rollout steps."
+      },
+      {
+        "ts": "2024-06-02T05:00:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Change pipeline tests succeeded."
+      },
+      {
+        "ts": "2024-06-02T10:00:00Z",
+        "actor": "Dev",
+        "type": "status_change",
+        "message": "Executing final validation."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042106",
+    "type": "change",
+    "title": "Feature toggle cleanup",
+    "description": "Remove legacy feature flags from mobile API requiring regression plan.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 250,
+      "services": ["Mobile API"]
+    },
+    "sla": {
+      "percent_remaining": 69,
+      "breached": false,
+      "due_at": "2024-06-05T18:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T01:12:00Z",
+      "elapsed_minutes": 820,
+      "last_updated": "2024-06-02T01:12:00Z"
+    },
+    "assignment": {
+      "assignee": "Ivy",
+      "group": "Digital Experience"
+    },
+    "ai": {
+      "confidence": 0.33,
+      "detected": false,
+      "explanation": "Requires product sign-off."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "List affected endpoints",
+      "Align QA coverage"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T01:15:00Z",
+        "actor": "Ivy",
+        "type": "comment",
+        "message": "Flagging toggles targeted for removal."
+      },
+      {
+        "ts": "2024-06-02T02:10:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Surface endpoints with highest usage before removal."
+      },
+      {
+        "ts": "2024-06-02T03:05:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Product calendar reserved dry run slot."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034501",
+    "type": "request",
+    "title": "Sales analytics dashboard access",
+    "description": "Regional VP needs temporary access to sales analytics space for Q2 planning.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 1,
+      "services": ["Tableau"]
+    },
+    "sla": {
+      "percent_remaining": 82,
+      "breached": false,
+      "due_at": "2024-06-04T11:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T05:15:00Z",
+      "elapsed_minutes": 560,
+      "last_updated": "2024-06-02T05:20:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Analytics Ops"
+    },
+    "ai": {
+      "confidence": 0.88,
+      "detected": true,
+      "explanation": "Low risk template request auto-validated."
+    },
+    "cluster_id": "access-req-04",
+    "next_actions": [
+      "Verify manager approval",
+      "Grant temporary role"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T05:16:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Access workflow pulled approval chain."
+      },
+      {
+        "ts": "2024-06-02T05:18:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Eligible for auto provisioning if manager approves."
+      },
+      {
+        "ts": "2024-06-02T05:20:00Z",
+        "actor": "manager-jane",
+        "type": "comment",
+        "message": "Approval granted."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034502",
+    "type": "request",
+    "title": "New marketing laptop",
+    "description": "Marketing manager requesting upgraded laptop for video editing workload.",
+    "priority": "P4",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 1,
+      "services": ["Hardware"]
+    },
+    "sla": {
+      "percent_remaining": 70,
+      "breached": false,
+      "due_at": "2024-06-05T09:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T16:11:00Z",
+      "elapsed_minutes": 2280,
+      "last_updated": "2024-06-02T10:35:00Z"
+    },
+    "assignment": {
+      "assignee": "Priya",
+      "group": "Field Services"
+    },
+    "ai": {
+      "confidence": 0.71,
+      "detected": true,
+      "explanation": "Catalog classified as low complexity hardware fulfillment."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Confirm budget center",
+      "Schedule pickup"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T16:15:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Request linked to marketing cost center."
+      },
+      {
+        "ts": "2024-06-01T16:25:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested pre-approved device bundle."
+      },
+      {
+        "ts": "2024-06-02T10:35:00Z",
+        "actor": "Priya",
+        "type": "comment",
+        "message": "Awaiting confirmation of pickup date."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034503",
+    "type": "request",
+    "title": "Service catalog form logic",
+    "description": "HR needs validation updates for employee type logic before release window.",
+    "priority": "P3",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 400,
+      "services": ["HR Portal"]
+    },
+    "sla": {
+      "percent_remaining": 52,
+      "breached": false,
+      "due_at": "2024-06-03T20:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T08:22:00Z",
+      "elapsed_minutes": 2600,
+      "last_updated": "2024-06-02T09:20:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "HR Support"
+    },
+    "ai": {
+      "confidence": 0.83,
+      "detected": true,
+      "explanation": "NL tasks matched existing automation playbook."
+    },
+    "cluster_id": "hr-form-02",
+    "next_actions": [
+      "Modify catalog script",
+      "Publish to staging"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T08:30:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Form monitor logged spike in invalid submissions."
+      },
+      {
+        "ts": "2024-06-01T08:35:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested validation matrix update."
+      },
+      {
+        "ts": "2024-06-01T08:50:00Z",
+        "actor": "HR Analyst",
+        "type": "comment",
+        "message": "Provided updated employee type list."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034504",
+    "type": "request",
+    "title": "Partner portal account",
+    "description": "Partner engineering lead requesting portal access after NDA completion.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 1,
+      "services": ["Partner Portal"]
+    },
+    "sla": {
+      "percent_remaining": 86,
+      "breached": false,
+      "due_at": "2024-06-04T22:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T06:52:00Z",
+      "elapsed_minutes": 510,
+      "last_updated": "2024-06-02T06:52:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Service Desk"
+    },
+    "ai": {
+      "confidence": 0.82,
+      "detected": true,
+      "explanation": "Matches auto provisioning flow for partner accounts."
+    },
+    "cluster_id": "access-req-05",
+    "next_actions": [
+      "Confirm NDA attachment",
+      "Generate credentials"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T06:52:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Portal workflow generated ticket."
+      },
+      {
+        "ts": "2024-06-02T06:55:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "All checks passed; ready for automation."
+      },
+      {
+        "ts": "2024-06-02T07:05:00Z",
+        "actor": "Service Desk",
+        "type": "comment",
+        "message": "Need NDA confirmation uploaded."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034505",
+    "type": "request",
+    "title": "Slack channel archive",
+    "description": "Team requests archive of deprecated Slack channel and export of files.",
+    "priority": "P4",
+    "status": "resolved",
+    "impact": {
+      "affected_users": 70,
+      "services": ["Collaboration"]
+    },
+    "sla": {
+      "percent_remaining": 95,
+      "breached": false,
+      "due_at": "2024-06-10T09:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-05-31T12:12:00Z",
+      "elapsed_minutes": 5200,
+      "last_updated": "2024-06-02T05:00:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Collaboration Desk"
+    },
+    "ai": {
+      "confidence": 0.94,
+      "detected": true,
+      "explanation": "Auto archiver executed workflow successfully."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Confirm export delivered"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-05-31T12:15:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Slack bot filed request."
+      },
+      {
+        "ts": "2024-06-01T04:00:00Z",
+        "actor": "ai",
+        "type": "status_change",
+        "message": "Automation archived channel."
+      },
+      {
+        "ts": "2024-06-02T05:00:00Z",
+        "actor": "AI Worker",
+        "type": "comment",
+        "message": "Export delivered to requester."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034506",
+    "type": "request",
+    "title": "License increase for design tools",
+    "description": "Design org needs 15 additional Figma seats before next sprint planning.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 15,
+      "services": ["Design Tools"]
+    },
+    "sla": {
+      "percent_remaining": 44,
+      "breached": false,
+      "due_at": "2024-06-03T18:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-01T13:40:00Z",
+      "elapsed_minutes": 2300,
+      "last_updated": "2024-06-02T11:32:00Z"
+    },
+    "assignment": {
+      "assignee": "Priya",
+      "group": "Digital Experience"
+    },
+    "ai": {
+      "confidence": 0.76,
+      "detected": true,
+      "explanation": "Cost analyzer predicted minimal spend impact."
+    },
+    "cluster_id": "license-07",
+    "next_actions": [
+      "Raise PO",
+      "Notify finance"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-01T13:45:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "License usage report attached."
+      },
+      {
+        "ts": "2024-06-01T14:10:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Recommend tiered upgrade to avoid overages."
+      },
+      {
+        "ts": "2024-06-02T11:32:00Z",
+        "actor": "Priya",
+        "type": "comment",
+        "message": "PO routed to finance."
+      }
+    ]
+  },
+  {
+    "id": "INC0047811",
+    "type": "incident",
+    "title": "Endpoint detection false positives",
+    "description": "Security tool isolating healthy laptops following aggressive signature update.",
+    "priority": "P2",
+    "status": "waiting",
+    "impact": {
+      "affected_users": 32,
+      "services": ["Security Ops"]
+    },
+    "sla": {
+      "percent_remaining": 39,
+      "breached": false,
+      "due_at": "2024-06-03T01:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-05-31T05:12:00Z",
+      "elapsed_minutes": 5000,
+      "last_updated": "2024-06-01T06:42:00Z"
+    },
+    "assignment": {
+      "assignee": "Maya",
+      "group": "Security Ops"
+    },
+    "ai": {
+      "confidence": 0.6,
+      "detected": true,
+      "explanation": "AI flagged rule as potential false positive."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Await vendor patch"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-05-31T05:30:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "SecOps bot isolated 12 devices."
+      },
+      {
+        "ts": "2024-05-31T05:45:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Flag rule as false positive candidate."
+      },
+      {
+        "ts": "2024-05-31T06:00:00Z",
+        "actor": "Maya",
+        "type": "comment",
+        "message": "Requested vendor patch ETA."
+      }
+    ]
+  },
+  {
+    "id": "INC0047812",
+    "type": "incident",
+    "title": "Printer fleet offline",
+    "description": "Thirty three printers offline in South campus despite switch reboots. DHCP scope suspected.",
+    "priority": "P3",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 200,
+      "services": ["Facilities", "Printing"]
+    },
+    "sla": {
+      "percent_remaining": 23,
+      "breached": false,
+      "due_at": "2024-06-02T15:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T11:02:00Z",
+      "elapsed_minutes": 260,
+      "last_updated": "2024-06-02T11:20:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Field Services"
+    },
+    "ai": {
+      "confidence": 0.69,
+      "detected": true,
+      "explanation": "AI suggested verifying DHCP scope."
+    },
+    "cluster_id": "print-04",
+    "next_actions": [
+      "Dispatch field tech",
+      "Validate DHCP scope"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T11:05:00Z",
+        "actor": "system",
+        "type": "created",
+        "message": "Site monitor logged heartbeat loss."
+      },
+      {
+        "ts": "2024-06-02T11:07:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Suggested DHCP scope validation."
+      },
+      {
+        "ts": "2024-06-02T11:10:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Coordinated field tech dispatch."
+      }
+    ]
+  },
+  {
+    "id": "INC0047813",
+    "type": "incident",
+    "title": "EDI feed validation errors",
+    "description": "Trading partner feed rejecting records after schema change; 7% rejection rate.",
+    "priority": "P2",
+    "status": "new",
+    "impact": {
+      "affected_users": 65,
+      "services": ["EDI", "Integration"]
+    },
+    "sla": {
+      "percent_remaining": 37,
+      "breached": false,
+      "due_at": "2024-06-02T21:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T10:02:00Z",
+      "elapsed_minutes": 360,
+      "last_updated": "2024-06-02T10:02:00Z"
+    },
+    "assignment": {
+      "assignee": "Rohan",
+      "group": "Integration Team"
+    },
+    "ai": {
+      "confidence": 0.73,
+      "detected": true,
+      "explanation": "AI mapped partner schema deltas."
+    },
+    "cluster_id": "edi-08",
+    "next_actions": [
+      "Map new segments",
+      "Alert commerce team"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T10:05:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "EDI monitor detected rejection spike."
+      },
+      {
+        "ts": "2024-06-02T10:06:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Mapped schema change details."
+      },
+      {
+        "ts": "2024-06-02T10:20:00Z",
+        "actor": "Rohan",
+        "type": "comment",
+        "message": "Coordinated with commerce owner."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042107",
+    "type": "change",
+    "title": "Data warehouse ETL refactor",
+    "description": "Refactor nightly ETL to reduce load time by 20%; needs phased deployment.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 480,
+      "services": ["Data Warehouse"]
+    },
+    "sla": {
+      "percent_remaining": 58,
+      "breached": false,
+      "due_at": "2024-06-04T23:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-05-31T21:20:00Z",
+      "elapsed_minutes": 4600,
+      "last_updated": "2024-06-02T09:32:00Z"
+    },
+    "assignment": {
+      "assignee": "Amelia",
+      "group": "Analytics Ops"
+    },
+    "ai": {
+      "confidence": 0.41,
+      "detected": false,
+      "explanation": "Requires human oversight for data lineage."
+    },
+    "cluster_id": "etl-02",
+    "next_actions": [
+      "Finish staging tests",
+      "Plan cutover"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-05-31T21:25:00Z",
+        "actor": "Amelia",
+        "type": "comment",
+        "message": "Documented ETL refactor rationale."
+      },
+      {
+        "ts": "2024-06-01T08:00:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "ETL pipeline tests kicked off."
+      },
+      {
+        "ts": "2024-06-02T09:32:00Z",
+        "actor": "Amelia",
+        "type": "status_change",
+        "message": "Phase 1 validated."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034507",
+    "type": "request",
+    "title": "ServiceNow group update",
+    "description": "Add four agents to APAC incident assignment group.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 4,
+      "services": ["ServiceNow"]
+    },
+    "sla": {
+      "percent_remaining": 81,
+      "breached": false,
+      "due_at": "2024-06-04T16:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T03:32:00Z",
+      "elapsed_minutes": 720,
+      "last_updated": "2024-06-02T03:32:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Automation Guild"
+    },
+    "ai": {
+      "confidence": 0.9,
+      "detected": true,
+      "explanation": "Catalog automation handles group updates."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Validate manager approvals",
+      "Apply update"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T03:33:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Access workflow validated new members."
+      },
+      {
+        "ts": "2024-06-02T03:36:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Ready for auto update."
+      },
+      {
+        "ts": "2024-06-02T04:00:00Z",
+        "actor": "AI Worker",
+        "type": "comment",
+        "message": "Waiting on manager sign-off."
+      }
+    ]
+  },
+  {
+    "id": "INC0047814",
+    "type": "incident",
+    "title": "API gateway latency",
+    "description": "Customer mobile API gateway latency increased after rate limiter update.",
+    "priority": "P2",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 1200,
+      "services": ["Mobile API"]
+    },
+    "sla": {
+      "percent_remaining": 15,
+      "breached": false,
+      "due_at": "2024-06-02T23:30:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T09:12:00Z",
+      "elapsed_minutes": 380,
+      "last_updated": "2024-06-02T12:05:00Z"
+    },
+    "assignment": {
+      "assignee": "Leah",
+      "group": "Digital Experience"
+    },
+    "ai": {
+      "confidence": 0.86,
+      "detected": true,
+      "explanation": "AI traced latency to updated limiter policy."
+    },
+    "cluster_id": "api-latency-06",
+    "next_actions": [
+      "Roll back limiter",
+      "Monitor synthetic tests"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T09:20:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "APM flagged p95 latency over target."
+      },
+      {
+        "ts": "2024-06-02T09:25:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Rate limiter change correlated with spike."
+      },
+      {
+        "ts": "2024-06-02T12:05:00Z",
+        "actor": "Leah",
+        "type": "comment",
+        "message": "Evaluating rollback plan."
+      }
+    ]
+  },
+  {
+    "id": "CHG0042108",
+    "type": "change",
+    "title": "Telemetry agent upgrade",
+    "description": "Upgrade observability agents on 300 Linux servers; requires phased deployment.",
+    "priority": "P3",
+    "status": "new",
+    "impact": {
+      "affected_users": 600,
+      "services": ["Observability"]
+    },
+    "sla": {
+      "percent_remaining": 76,
+      "breached": false,
+      "due_at": "2024-06-06T12:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T04:12:00Z",
+      "elapsed_minutes": 640,
+      "last_updated": "2024-06-02T04:12:00Z"
+    },
+    "assignment": {
+      "assignee": "Dev",
+      "group": "Cloud Center"
+    },
+    "ai": {
+      "confidence": 0.3,
+      "detected": false,
+      "explanation": "Needs manual blast radius review."
+    },
+    "cluster_id": null,
+    "next_actions": [
+      "Publish deployment plan",
+      "Schedule blue/green rollout"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T04:15:00Z",
+        "actor": "Dev",
+        "type": "comment",
+        "message": "Drafting phased rollout steps."
+      },
+      {
+        "ts": "2024-06-02T04:45:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Change calendar conflict check passed."
+      },
+      {
+        "ts": "2024-06-02T05:00:00Z",
+        "actor": "ai",
+        "type": "suggestion",
+        "message": "Remind ops to update dashboards post-upgrade."
+      }
+    ]
+  },
+  {
+    "id": "REQ0034508",
+    "type": "request",
+    "title": "Knowledge article draft",
+    "description": "Agent asks AI to draft article for new laptop refresh workflow.",
+    "priority": "P4",
+    "status": "in_progress",
+    "impact": {
+      "affected_users": 200,
+      "services": ["Knowledge Base"]
+    },
+    "sla": {
+      "percent_remaining": 63,
+      "breached": false,
+      "due_at": "2024-06-05T12:00:00Z"
+    },
+    "timing": {
+      "created_at": "2024-06-02T02:42:00Z",
+      "elapsed_minutes": 770,
+      "last_updated": "2024-06-02T08:32:00Z"
+    },
+    "assignment": {
+      "assignee": "AI Worker",
+      "group": "Automation Guild"
+    },
+    "ai": {
+      "confidence": 0.95,
+      "detected": true,
+      "explanation": "GenAI drafted article and awaits review."
+    },
+    "cluster_id": "kb-07",
+    "next_actions": [
+      "Review draft",
+      "Publish article"
+    ],
+    "activity_thread": [
+      {
+        "ts": "2024-06-02T02:45:00Z",
+        "actor": "system",
+        "type": "comment",
+        "message": "Knowledge workflow started."
+      },
+      {
+        "ts": "2024-06-02T02:50:00Z",
+        "actor": "ai",
+        "type": "comment",
+        "message": "Article draft ready for approval."
+      },
+      {
+        "ts": "2024-06-02T08:32:00Z",
+        "actor": "Automation Lead",
+        "type": "comment",
+        "message": "Reviewing narrative before publish."
+      }
+    ]
+  }
+]
