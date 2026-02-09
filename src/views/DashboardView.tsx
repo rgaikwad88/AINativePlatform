@@ -358,17 +358,17 @@ const DashboardView: React.FC<DashboardViewProps> = ({
                               <h4 style={styles.detailedCardTitle}>{task.title}</h4>
                               <div style={styles.detailedMetrics}>
                                 <div style={styles.metricItem}>
-                                  <span style={styles.metricLabel}>Impact</span>
-                                  <span style={styles.metricValue}>
+                                  <span style={styles.detailedMetricLabel}>Impact</span>
+                                  <span style={styles.detailedMetricValue}>
                                     {task.affectedUsers > 0 ? `${task.affectedUsers} users` : 'Planning'}
                                   </span>
                                 </div>
                                 <div style={styles.metricItem}>
-                                  <span style={styles.metricLabel}>Elapsed</span>
-                                  <span style={styles.metricValue}>{elapsedText}</span>
+                                  <span style={styles.detailedMetricLabel}>Elapsed</span>
+                                  <span style={styles.detailedMetricValue}>{elapsedText}</span>
                                 </div>
                                 <div style={styles.metricItem}>
-                                  <span style={styles.metricLabel}>SLA</span>
+                                  <span style={styles.detailedMetricLabel}>SLA</span>
                                   <div style={styles.slaBarContainer}>
                                     <div 
                                       style={{
@@ -975,13 +975,13 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  metricLabel: {
+  detailedMetricLabel: {
     fontSize: 11,
     color: '#64748b',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  metricValue: {
+  detailedMetricValue: {
     fontSize: 12,
     fontWeight: 600,
     color: '#0f172a',
